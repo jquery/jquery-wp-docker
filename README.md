@@ -145,7 +145,7 @@ This repo has the necessary setup for running [jquery-wp-content](https://github
     Optionally, import the blog database as well. This uses a slightly different set of commands because our blogs have a shorter naming convention for their databases than the doc sites. This stems from a time that the blogs were in fact native to the jquery.com site and database, and remain internally named as such.
 
     ```sh
-    ssh wpblogs-01.ops.jquery.net
+    ssh wpblogs-03.ops.jquery.net
 
     # Export wordpress_jquery, and import as wordpress_blog_jquery_com.
     # Use --no-create-db to omit DB name during export, so we can set expected name during import.
@@ -157,7 +157,7 @@ This repo has the necessary setup for running [jquery-wp-content](https://github
     And then locally:
 
     ```sh
-    scp -C wpblogs-01.ops.jquery.net:wordpress_blog_{jquery_com,jqueryui_com,jquerymobile_com}.sql .
+    scp -C wpblogs-03.ops.jquery.net:wordpress_blog_{jquery_com,jqueryui_com,jquerymobile_com}.sql .
 
     echo 'CREATE DATABASE IF NOT EXISTS wordpress_blog_jquery_com; CREATE DATABASE IF NOT EXISTS wordpress_blog_jqueryui_com; CREATE DATABASE IF NOT EXISTS wordpress_blog_jquerymobile_com;' | docker exec -i jquerydb mysql -u root -proot
 

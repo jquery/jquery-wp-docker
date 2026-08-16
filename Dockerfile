@@ -1,4 +1,4 @@
-FROM php:8.2-apache
+FROM php:8.4-apache
 
 # Install MySQLi
 RUN docker-php-ext-install mysqli && docker-php-ext-enable mysqli
