@@ -128,7 +128,7 @@ This repo has the necessary setup for running [jquery-wp-content](https://github
 
     ```sh
     # You need SSH admin access to this production server
-    ssh wp-05.ops.jquery.net
+    ssh wp-07.ops.jquery.net
 
     sudo -u tarsnap mysqldump --databases `sudo -u tarsnap mysql -B -N -e "SHOW DATABASES LIKE 'wordpress_%'"` > wordpress.sql
     ```
@@ -138,7 +138,7 @@ This repo has the necessary setup for running [jquery-wp-content](https://github
     ```sh
     # Copy the SQL dump from your home directory on the server (as created by the previous command)
     # NOTE: There must be no space between -p and the password!
-    scp -C wp-05.ops.jquery.net:~/wordpress.sql .
+    scp -C wp-07.ops.jquery.net:~/wordpress.sql .
     docker exec -i jquerydb mysql -u root -proot < wordpress.sql
     ```
 
